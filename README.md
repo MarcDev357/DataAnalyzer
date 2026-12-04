@@ -2,21 +2,21 @@
 
 **Marcus Wiggs** · CSC262 Java Programming · Module 4, Problem 2
 
-Data Analyzer reads a text file, adds the values it contains, and prints the sum. The first entry in the file declares how many values follow. If the file is missing or the data is invalid, the program displays an error and asks for another filename.
+Data Analyzer reads numbers from a text file, stores them in an `ArrayList<Double>`, and prints their sum. The first entry tells the program how many values to read. If the file is missing or contains invalid data, the program displays an error and asks for another filename.
 
 ## Run in GitHub Codespaces
 
-From the directory containing [DataAnalyzer.java](DataAnalyzer.java) and the three input files, run:
+Open the terminal in the folder containing [DataAnalyzer.java](DataAnalyzer.java) and the three input files. Compile and run the program:
 
 ```bash
 javac DataAnalyzer.java && java DataAnalyzer
 ```
 
-Enter the filenames in the order shown below. Use the valid file last because the program exits after printing the sum.
+Enter `input1.txt`, `input3.txt`, and `input2.txt` in that order. Enter the valid file last because the program exits after printing the sum.
 
 ## Test cases
 
-| Input file | Count | Values | Expected result |
+| Input file | Declared count | Values | Expected result |
 | --- | ---: | --- | --- |
 | [input1.txt](input1.txt) | 4 | `1`, `2`, `three`, `4` | Prints `File contents invalid.` when it reads `three`. |
 | [input3.txt](input3.txt) | 5 | `1`, `2`, `3`, `4` | Prints `File contents invalid.` when the fifth value is missing. |
@@ -33,8 +33,12 @@ Please enter the file name: input2.txt
 The sum is 10.0
 ```
 
-## How the exception handling works
+## How it works
 
-`nextInt()` reads the count and `nextDouble()` reads each value. The program calls both methods directly so that `main()` can catch `NoSuchElementException` if a value is missing. Text in place of a number throws `InputMismatchException`. The same catch block handles it because it is a subclass of `NoSuchElementException`. The final `hasNext()` call checks for extra data after all expected values have been read.
+`nextInt()` reads the declared count. The `ArrayList<Double>` starts empty, so the loop uses that count as its limit. Each time `nextDouble()` reads a number, `values.add()` appends it to the list. After the file passes validation, a for-each loop adds the values and prints the total.
 
-*Adapted from the Chapter 7 DataAnalyzer example.*
+### Exception handling
+
+A missing value causes `nextDouble()` to throw `NoSuchElementException`. Text in place of a number causes `InputMismatchException`, a subclass of `NoSuchElementException`. The same catch block in `main()` handles both cases. The final `hasNext()` call checks for extra data after the program reads the declared number of values.
+
+*Adapted from the Chapter 7 `DataAnalyzer.java` example.*

@@ -3,6 +3,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
+import java.util.ArrayList;
 
 /**
  * CSC262 Module 4, Problem 2
@@ -26,7 +27,8 @@ public class DataAnalyzer
 
             try
             {
-                double[] values = readValues(fileName);
+                // Modified code to take an ArrayList instead of an Array
+                ArrayList<Double> values = readValues(fileName);
                 double total = 0.0;
 
                 for (double value : values)
@@ -52,7 +54,7 @@ public class DataAnalyzer
         }
     }
 
-    private static double[] readValues(String fileName) throws IOException
+    private static ArrayList<Double> readValues(String fileName) throws IOException
     {
         try (Scanner fileInput = new Scanner(new File(fileName)))
         {
@@ -63,10 +65,10 @@ public class DataAnalyzer
                 throw new IOException("The value count cannot be negative.");
             }
 
-            double[] values = new double[valueCount];
-            for (int index = 0; index < values.length; index++)
+            ArrayList<Double> values = new ArrayList<>();
+            for (int index = 0; index < valueCount; index++)
             {
-                values[index] = fileInput.nextDouble();
+                values.add(fileInput.nextDouble());
             }
 
             // Check for extra data after reading the declared number of values.
